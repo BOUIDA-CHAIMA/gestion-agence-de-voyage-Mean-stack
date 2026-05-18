@@ -1,27 +1,63 @@
-# FrontPolytechBooking
+# Agence de Voyage — Application MEAN Stack
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Application de gestion de voyages et destinations touristiques réalisée avec MongoDB, Express, Angular 17 et Node.js.
 
-## Development server
+## Technologies
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Backend** : Node.js, Express, Mongoose, dotenv, Multer,JWT
+- **Frontend** : Angular 17, Material , SweetAlert2
+- **Base de données** : MongoDB
 
-## Code scaffolding
+## Lancement
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Backend
+```bash
+cd backend
+npm install
+npm run dev
+npx nodemon indew.js
+```
 
-## Build
+### Frontend
+```bash
+cd frontend
+npm install
+ng serve
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Initialiser les données
+```bash
+cd backend
+node index.js
+```
 
-## Running unit tests
+## API Endpoints
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+###Destinations
+- `GET /api/destinations` — Liste (filtres: search, continent)
+- `GET /api/destinations/:id` — Détail
+- `POST /api/destinations` — Créer
+- `PUT /api/destinations/:id` — Modifier
+- `DELETE /api/destinations/:id` — Supprimer
 
-## Running end-to-end tests
+##Voyages
+- `GET /api/voyages` — Liste (filtres: search, destination, prixMin, prixMax, type, sort, page, limit)
+- `GET /api/voyages/:id` — Détail (populate destination)
+- `POST /api/voyages` — Créer
+- `PUT /api/voyages/:id` — Modifier
+- `DELETE /api/voyages/:id` — Supprimer
+- `POST /api/voyages/:id/reserver` — Réserver
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Fonctionnalités
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+-  CRUD complet Voyages et Destinations
+-  Association Voyage ↔ Destination (populate Mongoose)
+-  Recherche par nom
+-  Filtrage par destination, prix, type
+-  Tri par prix et durée
+-  Pagination
+-  Upload d'images (Multer)
+-  Réservation simple
+-  Authentification admin (JWT)
+-  SweetAlert2 pour confirmations
+-  Angular Material
